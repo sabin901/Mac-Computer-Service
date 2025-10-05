@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Favicon for all browsers - larger sizes prioritized -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/logo1.png?v=6" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/logo1.png?v=6" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo1.png?v=6" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=6" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=6" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=6" />
+    
+    <!-- Apple touch icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/site.webmanifest?v=4" />
+    
+    <!-- Microsoft tiles -->
+    <meta name="msapplication-TileImage" content="/favicon-192x192.png?v=4" />
+    <meta name="msapplication-TileColor" content="#1e3a8a" />
+    
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mac Computer Service - Expert Apple repairs and premium devices in Kathmandu. Genuine parts, certified technicians, same-day diagnostics." />
+    <meta name="keywords" content="Apple repair, iPhone repair, MacBook repair, iPad repair, Kathmandu, Nepal, Mac service" />
+    <title>Mac Computer Service | Kathmandu, Nepal</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Force favicon reload script with larger size -->
+    <script>
+      (function() {
+        // Remove old favicon links
+        var links = document.querySelectorAll("link[rel*='icon']");
+        links.forEach(function(link) {
+          link.parentNode.removeChild(link);
+        });
+        
+        // Add new favicon with timestamp to force reload
+        var timestamp = new Date().getTime();
+        
+        // Add larger primary favicon (96x96 for better visibility)
+        var favicon96 = document.createElement('link');
+        favicon96.rel = 'icon';
+        favicon96.type = 'image/png';
+        favicon96.sizes = '96x96';
+        favicon96.href = '/logo1.png?v=' + timestamp;
+        document.head.appendChild(favicon96);
+        
+        // Add 64x64 favicon
+        var favicon64 = document.createElement('link');
+        favicon64.rel = 'icon';
+        favicon64.type = 'image/png';
+        favicon64.sizes = '64x64';
+        favicon64.href = '/logo1.png?v=' + timestamp;
+        document.head.appendChild(favicon64);
+        
+        // Add standard 32x32 favicon
+        var favicon32 = document.createElement('link');
+        favicon32.rel = 'icon';
+        favicon32.type = 'image/png';
+        favicon32.sizes = '32x32';
+        favicon32.href = '/favicon-32x32.png?v=' + timestamp;
+        document.head.appendChild(favicon32);
+        
+        // Add shortcut icon
+        var shortcut = document.createElement('link');
+        shortcut.rel = 'shortcut icon';
+        shortcut.type = 'image/x-icon';
+        shortcut.href = '/favicon.ico?v=' + timestamp;
+        document.head.appendChild(shortcut);
+      })();
+    </script>
+    
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
