@@ -284,6 +284,88 @@ All colors MUST be HSL.
   background: hsl(var(--foreground));
 }
 
+/* Apple-style performance optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Apple-style smooth scrolling containers */
+.scroll-container {
+  -webkit-overflow-scrolling: touch;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Apple-style grid optimizations */
+.grid {
+  contain: layout;
+}
+
+.grid-item {
+  contain: layout style paint;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Apple-style animation optimizations */
+@media (prefers-reduced-motion: no-preference) {
+  .grid-item {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .grid-item:hover {
+    transform: translateZ(0) scale(1.02);
+  }
+  
+  .grid-item.opacity-0 {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  
+  .grid-item.opacity-100 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .grid-item.scale-100 {
+    transform: scale(1);
+  }
+}
+
+/* Apple-style loading states */
+@keyframes apple-loading {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.apple-loading {
+  animation: apple-loading 1.5s ease-in-out infinite;
+}
+
 /* Mobile optimizations */
 @media (max-width: 768px) {
   .mobile-padding {
@@ -296,5 +378,33 @@ All colors MUST be HSL.
 
   .mobile-button {
     @apply w-full py-4 text-base;
+  }
+  
+  /* Reduce motion for better performance on mobile */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Optimize for mobile performance */
+@media (max-width: 640px) {
+  .grid {
+    gap: 0.25rem;
+  }
+  
+  .text-2xl {
+    font-size: 1.25rem;
+  }
+  
+  .text-3xl {
+    font-size: 1.5rem;
+  }
+  
+  .text-4xl {
+    font-size: 1.75rem;
   }
 }

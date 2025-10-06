@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import {
   Sheet,
@@ -8,9 +8,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCart } from "@/contexts/CartContext";
+import { Badge } from "@/components/ui/badge";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { state, toggleCart } = useCart();
 
   const navigation = [
     { name: "Home", href: "/" },
@@ -24,22 +27,24 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 bg-gradient-to-r from-[#1e3a5f] via-[#2a4a6b] to-[#1e3a5f] backdrop-blur-md border-b border-[#f5e6d3]/20 shadow-lg">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-24">
+        <div className="flex items-center justify-between h-16 md:h-20 lg:h-24">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 group">
+          <Link to="/" className="flex items-center space-x-2 md:space-x-3 group">
             <div className="relative">
               <img 
                 src="/logo1.png" 
                 alt="Mac Computer Service" 
-                className="h-20 w-20 rounded-full ring-4 ring-[#f5e6d3] shadow-lg group-hover:ring-[#f5e6d3]/80 transition-all duration-300" 
+                className="h-8 w-8 md:h-10 md:w-10 lg:h-12 lg:w-12 rounded-full ring-1 md:ring-2 ring-[#f5e6d3] shadow-md group-hover:ring-[#f5e6d3]/80 transition-all duration-300" 
+                loading="eager"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f5e6d3]/20 to-transparent"></div>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-3xl text-[#f5e6d3] group-hover:text-white transition-colors duration-300">
+              <span className="font-bold text-lg md:text-2xl lg:text-3xl text-[#f5e6d3] group-hover:text-white transition-colors duration-300">
                 Mac Computer Service
               </span>
-              <span className="text-base text-[#f5e6d3]/80 -mt-1 group-hover:text-[#f5e6d3] transition-colors duration-300">Apple Repairs You Trust, Done Right Always.</span>
+              <span className="text-xs md:text-sm lg:text-base text-[#f5e6d3]/80 -mt-1 group-hover:text-[#f5e6d3] transition-colors duration-300 hidden sm:block">Apple Repairs You Trust, Done Right Always.</span>
             </div>
           </Link>
 
@@ -69,6 +74,25 @@ const Navbar = () => {
                 </a>
               </div>
             </div>
+            
+            {/* Cart Button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleCart}
+              className="relative text-[#f5e6d3] hover:text-white hover:bg-[#f5e6d3]/10 transition-all duration-300"
+            >
+              <ShoppingCart className="h-6 w-6" />
+              {state.totalItems > 0 && (
+                <Badge 
+                  variant="destructive" 
+                  className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                >
+                  {state.totalItems}
+                </Badge>
+              )}
+            </Button>
+            
             <Button size="default" asChild className="bg-[#f5e6d3] hover:bg-white text-[#1e3a5f] hover:text-[#1e3a5f] border-2 border-[#f5e6d3] hover:border-white transition-all duration-300 shadow-lg font-semibold px-6 py-2">
               <Link to="/book">Book Service</Link>
             </Button>
@@ -125,9 +149,10 @@ const Navbar = () => {
                   <motion.img 
                     src="/logo1.png" 
                     alt="Mac Computer Service" 
-                    className="h-14 w-14 rounded-full ring-3 ring-[#f5e6d3] shadow-lg"
+                    className="h-8 w-8 rounded-full ring-1 ring-[#f5e6d3] shadow-md"
                     whileHover={{ scale: 1.05, rotate: 5 }}
                     transition={{ duration: 0.3 }}
+                    loading="eager"
                   />
                   <div>
                     <div className="font-bold text-xl text-[#f5e6d3]">Mac Computer Service</div>
@@ -171,6 +196,27 @@ const Navbar = () => {
                         <Link to="/book" onClick={() => setIsOpen(false)}>
                           Book Repair
                         </Link>
+                      </Button>
+                    </motion.div>
+                    
+                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                      <Button 
+                        onClick={() => {
+                          toggleCart();
+                          setIsOpen(false);
+                        }}
+                        className="w-full bg-[#1e3a5f] hover:bg-[#2c5282] text-[#f5e6d3] border-2 border-[#1e3a5f] hover:border-[#2c5282] font-semibold py-3 transition-all duration-300 shadow-lg relative"
+                      >
+                        <ShoppingCart className="h-5 w-5 mr-2" />
+                        <span className="font-semibold text-lg">Cart</span>
+                        {state.totalItems > 0 && (
+                          <Badge 
+                            variant="destructive" 
+                            className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                          >
+                            {state.totalItems}
+                          </Badge>
+                        )}
                       </Button>
                     </motion.div>
                     

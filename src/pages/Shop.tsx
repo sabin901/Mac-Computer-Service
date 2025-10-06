@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HelpSection from "@/components/HelpSection";
+import { useCart } from "@/contexts/CartContext";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import {
@@ -43,7 +45,7 @@ const Shop = () => {
     custom: false
   });
   const [visibleProducts, setVisibleProducts] = useState(12);
-  const [cart, setCart] = useState<{[key: string]: number}>({});
+  const { addItem, toggleCart } = useCart();
 
   const appleProducts = {
     macbooks: [
@@ -173,14 +175,15 @@ const Shop = () => {
     }
   };
 
-  // Add to cart functionality
-  const addToCart = (productId: string) => {
-    setCart(prev => ({
-      ...prev,
-      [productId]: (prev[productId] || 0) + 1
-    }));
-    // You could add a toast notification here
-    console.log(`Added product ${productId} to cart`);
+  // Add to cart functionality wired to global cart
+  const addToCart = (product: any) => {
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: "/logo1.png",
+      storage: product.storage,
+    });
   };
 
   // Load more products
@@ -277,9 +280,17 @@ const Shop = () => {
                 size="sm" 
                 className="text-white text-xs px-3 py-1"
                 style={{ backgroundColor: '#1A3042' }}
-                onClick={() => addToCart(product.id)}
+                onClick={() => addToCart(product)}
               >
                 Add to Cart
+              </Button>
+              <Button 
+                variant="ghost"
+                size="sm"
+                className="text-xs px-3 py-1"
+                onClick={toggleCart}
+              >
+                View Cart
               </Button>
             </div>
           </div>
@@ -619,43 +630,7 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 text-white" style={{ backgroundColor: '#1A3042' }}>
-        <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#F5F5DC' }}>
-              Need Help Finding the Right Product?
-            </h2>
-            <p className="text-lg mb-8 max-w-2xl mx-auto" style={{ color: '#F5F5DC' }}>
-              Our experts can help you find the perfect Apple product or Mac part for your needs.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="text-white hover:bg-gray-100"
-                style={{ backgroundColor: '#F5F5DC', color: '#1A3042' }}
-              >
-                <Phone className="w-5 h-5 mr-2" />
-                Call +977 9841398813
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white"
-                style={{ borderColor: '#F5F5DC', color: '#F5F5DC' }}
-              >
-                <MessageCircle className="w-5 h-5 mr-2" />
-                WhatsApp
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <HelpSection />
 
       <Footer />
     </div>
