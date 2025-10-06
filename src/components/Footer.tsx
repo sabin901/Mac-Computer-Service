@@ -8,10 +8,16 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
           {/* Company Info */}
           <div>
-            <div className="flex items-center space-x-3 mb-6">
+            <div className="flex items-center space-x-3 mb-2">
               <img src="/logo1.png" alt="Mac Computer Service" className="h-16 w-16 rounded-full ring-2 ring-[#f5e6d3]/20" />
-              <span className="font-bold text-[#f5e6d3] text-xl">Mac Computer Service</span>
+              <div className="flex flex-col">
+                <span className="font-bold text-[#f5e6d3] text-xl">Mac Computer Service</span>
+                <span className="text-sm text-[#f5e6d3]/80">Apple Repair You Trust, Done Right Always.</span>
+              </div>
             </div>
+            <p className="text-base text-[#f5e6d3]/80 mb-2 leading-relaxed">
+              Best Apple Repair Service in Nepal
+            </p>
             <p className="text-base text-[#f5e6d3]/80 mb-6 leading-relaxed">
               Your device, treated like ours. Authorized-grade Apple repairs and premium devices in Kathmandu.
             </p>

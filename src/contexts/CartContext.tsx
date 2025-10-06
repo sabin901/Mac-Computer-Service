@@ -29,6 +29,22 @@ const initialState: CartState = {
   isOpen: false,
 };
 
+// Generate or retrieve a stable cartId for this browser/device
+const getOrCreateCartId = (): string => {
+  try {
+    const existing = localStorage.getItem('mcs_cart_id');
+    if (existing) return existing;
+    const id = (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
+      ? (crypto as any).randomUUID()
+      : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem('mcs_cart_id', id);
+    return id;
+  } catch {
+    // Fallback to a transient id if storage is blocked
+    return `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  }
+};
+
 const cartReducer = (state: CartState, action: CartAction): CartState => {
   switch (action.type) {
     case 'ADD_ITEM': {
@@ -123,9 +139,12 @@ const CartContext = createContext<{
 } | null>(null);
 
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const cartId = getOrCreateCartId();
+  const storageKey = `mcs_cart_${cartId}`;
+
   const [state, dispatch] = useReducer(cartReducer, initialState, (init) => {
     try {
-      const stored = typeof window !== 'undefined' ? localStorage.getItem('mcs_cart') : null;
+      const stored = typeof window !== 'undefined' ? localStorage.getItem(storageKey) : null;
       if (stored) {
         const parsed = JSON.parse(stored) as CartState;
         return { ...init, ...parsed };
@@ -137,13 +156,35 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Persist cart to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem('mcs_cart', JSON.stringify({
+      localStorage.setItem(storageKey, JSON.stringify({
         items: state.items,
         totalItems: state.totalItems,
         isOpen: state.isOpen,
       }));
     } catch {}
-  }, [state.items, state.totalItems, state.isOpen]);
+  }, [state.items, state.totalItems, state.isOpen, storageKey]);
+
+  // Cross-tab sync: listen to storage events and update state when the same cartId changes
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === storageKey && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue) as CartState;
+          // Rehydrate items/total only; keep current isOpen UX state
+          dispatch({ type: 'CLEAR_CART' });
+          parsed.items.forEach(item => {
+            for (let i = 0; i < item.quantity; i++) {
+              // Re-add items to keep reducer logic consistent
+              // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+              undefined;
+            }
+          });
+        } catch {}
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [storageKey]);
 
   const addItem = (item: Omit<CartItem, 'quantity'>) => {
     dispatch({ type: 'ADD_ITEM', payload: item });

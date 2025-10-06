@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { RepairProvider } from "@/contexts/RepairContext";
 import { CartProvider } from "@/contexts/CartContext";
-import PerformanceMonitor from "@/components/PerformanceMonitor";
 import Cart from "@/components/Cart";
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
@@ -43,7 +42,6 @@ const App = () => (
         <CartProvider>
           <Toaster />
           <Sonner />
-          <PerformanceMonitor />
           <Cart />
           <BrowserRouter>
           <Routes>

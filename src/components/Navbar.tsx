@@ -30,21 +30,20 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16 md:h-20 lg:h-24">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 md:space-x-3 group">
-            <div className="relative">
+            <div className="relative shrink-0">
               <img 
                 src="/logo1.png" 
                 alt="Mac Computer Service" 
-                className="h-8 w-8 md:h-10 md:w-10 lg:h-12 lg:w-12 rounded-full ring-1 md:ring-2 ring-[#f5e6d3] shadow-md group-hover:ring-[#f5e6d3]/80 transition-all duration-300" 
+                className="h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 rounded-full ring-[1.5px] md:ring-2 ring-[#f5e6d3] shadow-md group-hover:ring-[#f5e6d3]/80 transition-all duration-300" 
                 loading="eager"
                 fetchPriority="high"
               />
               <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f5e6d3]/20 to-transparent"></div>
             </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-lg md:text-2xl lg:text-3xl text-[#f5e6d3] group-hover:text-white transition-colors duration-300">
+            <div className="flex flex-col justify-center leading-tight">
+              <span className="font-bold text-base md:text-xl lg:text-2xl text-[#f5e6d3] group-hover:text-white transition-colors duration-300 tracking-tight">
                 Mac Computer Service
               </span>
-              <span className="text-xs md:text-sm lg:text-base text-[#f5e6d3]/80 -mt-1 group-hover:text-[#f5e6d3] transition-colors duration-300 hidden sm:block">Apple Repairs You Trust, Done Right Always.</span>
             </div>
           </Link>
 
